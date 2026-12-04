@@ -515,14 +515,23 @@ if ( ! function_exists( 'cpt360_get_assessment_id' ) ) {
     function cpt360_get_assessment_id( $post_id = null ) {
         $post_id = $post_id ?: get_the_ID();
 
-        // 1) Per-clinic override
+        // API-managed global mode overrides a stored clinic assessment ID.
+        // The original organization ID remains available for synchronization.
+        $mode = get_post_meta( $post_id, '_360_organization_id_mode', true );
+        $globals = function_exists( 'global360_theme_site_context' )
+            ? global360_theme_site_context()
+            : get_option( '360_global_settings', [] );
+
+        if ( 'global' === $mode ) {
+            return $globals['assessment_id'] ?? '';
+        }
+
+        // API mode and legacy records retain the existing per-clinic routing.
         $meta = get_post_meta( $post_id, '_cpt360_assessment_id', true );
         if ( $meta ) {
             return $meta;
         }
 
-        // 2) Fallback to global setting
-        $globals = get_option( '360_global_settings', [] );
         return $globals['assessment_id'] ?? '';
     }
 }
