@@ -4,7 +4,7 @@ Theme URI: http://underscores.me/
 Author: Underscores.me
 Author URI: http://underscores.me/
 Description: Description
-Version: 1.0.20261209140129
+Version: 1.0.20261209151000
 Tested up to: 5.4
 Requires PHP: 5.6
 License: GNU General Public License v2 or later
@@ -1581,9 +1581,15 @@ body.mobile-menu-open {
 }
 .site-footer .footer_inner .site_links .footer-nav .sub-menu {
 	display: none;
-	margin: 4px 0 4px 8px;
-	padding: 2px 0 2px 12px;
-	border-left: 1px solid rgba(255, 255, 255, 0.3);
+	margin: 4px 0;
+	padding: 2px 0;
+}
+.site-footer .footer_inner .site_links .footer-nav .sub-menu > li > a {
+	display: block;
+	font-size: 13px;
+	line-height: 1.35rem;
+	padding: 2px 0;
+	overflow-wrap: anywhere;
 }
 .site-footer .footer_inner .site_links .footer-nav .menu-item-has-children.submenu-open > .sub-menu {
 	display: block;

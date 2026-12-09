@@ -4,7 +4,7 @@
 
 API-sourced Clinic and Doctor identity/operational fields are presented as read-only in wp-admin. API Sync remains authoritative; any future manual override must use a separate field with explicit precedence.
 
-Current release: `1.0.20261209140129`
+Current release: `1.0.20261209151000`
 
 A comprehensive WordPress theme designed for Patient 360 medical websites, featuring dynamic clinic finder functionality, interactive maps, and complete practice management capabilities.
 

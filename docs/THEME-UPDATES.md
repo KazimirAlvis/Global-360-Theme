@@ -123,6 +123,11 @@ Do **not** respond to an update problem by repeatedly bumping the version. Find 
 
 ### Release History
 
+#### v1.0.20261209151000 (2026-12-09)
+
+- Reduced footer submenu link sizing and spacing so longer secondary labels fit more comfortably.
+- Removed submenu indentation and the vertical guide line to align secondary links with the top-level footer navigation.
+
 #### v1.0.20261209140129 (2026-12-09)
 
 - Added accessible dropdown behavior to the footer navigation so first-level parent items expand their child links without navigating.
