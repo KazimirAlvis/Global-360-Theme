@@ -123,6 +123,11 @@ Do **not** respond to an update problem by repeatedly bumping the version. Find 
 
 ### Release History
 
+#### v1.0.20261209153700 (2026-12-09)
+
+- Replaced the obsolete Underscores author metadata with Patient Reach 360 branding in the Theme details shown by WordPress.
+- Preserved the original Underscores attribution within the Theme source and GPL notices.
+
 #### v1.0.20261209151000 (2026-12-09)
 
 - Reduced footer submenu link sizing and spacing so longer secondary labels fit more comfortably.
