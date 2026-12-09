@@ -91,7 +91,7 @@ if (! function_exists('global360_handle_places_data_purge')) {
 
 if (! defined('_S_VERSION')) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.0.20261125163831' );
+	define( '_S_VERSION', '1.0.20261209140129' );
 }
 
 if (!function_exists('global_360_get_icon_svg')) {
@@ -762,9 +762,17 @@ function global_360_theme_scripts()
 	$stylesheet_version = file_exists($stylesheet_path) ? (string) filemtime($stylesheet_path) : _S_VERSION;
 	wp_enqueue_style('global-360-theme-style', $stylesheet_uri, array(), $stylesheet_version, 'all');
 	wp_style_add_data('global-360-theme-style', 'rtl', 'replace');
+	wp_enqueue_style(
+		'global-360-theme-footer-navigation',
+		get_template_directory_uri() . '/assets/css/footer-navigation.css',
+		array('global-360-theme-style'),
+		(string) filemtime(get_template_directory() . '/assets/css/footer-navigation.css'),
+		'all'
+	);
 
 	// Add preload for stylesheet to improve loading
 	wp_enqueue_script('global-360-theme-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true);
+	wp_enqueue_script('global-360-theme-footer-navigation', get_template_directory_uri() . '/js/footer-navigation.js', array(), _S_VERSION, true);
 	wp_enqueue_script('global-360-theme-lazy-cf7', get_template_directory_uri() . '/js/lazy-cf7.js', array(), _S_VERSION, true);
 	wp_localize_script(
 		'global-360-theme-lazy-cf7',

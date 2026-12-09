@@ -1,0 +1,35 @@
+.site-footer .footer_inner .site_links .footer-nav .menu-item-has-children > a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	cursor: pointer;
+}
+
+.site-footer .footer_inner .site_links .footer-nav .menu-item-has-children > a::after {
+	display: block;
+	content: "";
+	width: 8px;
+	height: 8px;
+	margin: -4px 3px 0 8px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg);
+	transition: transform 0.2s ease;
+}
+
+.site-footer .footer_inner .site_links .footer-nav .menu-item-has-children.submenu-open > a::after {
+	margin-top: 4px;
+	transform: rotate(-135deg);
+}
+
+.site-footer .footer_inner .site_links .footer-nav .sub-menu {
+	display: none;
+	margin: 4px 0 4px 8px;
+	padding: 2px 0 2px 12px;
+	border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.site-footer .footer_inner .site_links .footer-nav .menu-item-has-children.submenu-open > .sub-menu {
+	display: block !important;
+}

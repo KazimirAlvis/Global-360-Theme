@@ -123,6 +123,12 @@ Do **not** respond to an update problem by repeatedly bumping the version. Find 
 
 ### Release History
 
+#### v1.0.20261209140129 (2026-12-09)
+
+- Added accessible dropdown behavior to the footer navigation so first-level parent items expand their child links without navigating.
+- Matched the header navigation model while preserving normal navigation for standalone and child links.
+- Added scoped footer navigation styles and keyboard/outside-click closing behavior.
+
 #### v1.0.20260814001500 (2026-08-14)
 
 - Updated documentation alignment and workflow references in README/docs.

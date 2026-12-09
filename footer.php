@@ -85,7 +85,7 @@
 					'menu_id'        => 'footer-menu',
 					'menu_class'     => 'footer-nav',
 					'container_class' => 'footer-nav-container',
-					'depth'          => 1,
+					'depth'          => 2,
 				)
 			);
 			?>
