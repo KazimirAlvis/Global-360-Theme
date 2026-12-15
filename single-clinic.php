@@ -42,9 +42,6 @@ get_header();
           <section class="clinic_web_btn">
             <?php require_once $theme_root . '/clinic-partials/clinic-website.php'; ?>
           </section>
-          <section class="clinic_maps_wrapper">
-            <?php require_once $theme_root . '/clinic-partials/clinic-maps.php'; ?>
-          </section>
           <section class="clinic_doctors_wrapper">
             <?php
               require_once $theme_root . '/inc/meta-boxes/clinic-doctors.php';
@@ -53,6 +50,9 @@ get_header();
               cpt360_render_clinic_doctors();
             }
             ?>
+          </section>
+          <section class="clinic_maps_wrapper">
+            <?php require_once $theme_root . '/clinic-partials/clinic-maps.php'; ?>
           </section>
           <section class="clinic_info_wrap">
             <?php require_once $theme_root . '/clinic-partials/clinic-info.php'; ?>

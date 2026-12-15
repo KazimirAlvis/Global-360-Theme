@@ -132,6 +132,13 @@ $state_centers = [
 
 $state_abbr = $state_slug_map[$state_slug];
 $state_name = $states[$state_abbr];
+$seo_terms = global360_get_seo_settings_terms();
+$condition = trim($seo_terms['condition']);
+$headline = '' !== $condition
+    /* translators: 1: primary condition, 2: state name. */
+    ? sprintf(__('Find a %1$s Specialist in %2$s', 'cpt360'), $condition, $state_name)
+    /* translators: %s: state name. */
+    : sprintf(__('Find a Doctor in %s', 'cpt360'), $state_name);
 $map_config = isset($state_centers[$state_abbr]) ? $state_centers[$state_abbr] : $state_centers['TX'];
 $locations = function_exists('global360_get_state_locations')
     ? global360_get_state_locations($state_abbr, $state_name, array('allow_geocode' => false))
@@ -139,9 +146,13 @@ $locations = function_exists('global360_get_state_locations')
 ?>
 <main id="primary" class="site-main">
     <div class="sm_hero">
-        <h1>Find a Doctor <?php echo esc_html($state_name); ?></h1>
+        <h1><?php echo esc_html($headline); ?></h1>
     </div>
     <div class="max_width_content_body">
+        <p><?php
+            /* translators: %s: state name. */
+            printf(esc_html__('Browse practices in %s. View practice details or get directions to an office.', 'cpt360'), esc_html($state_name));
+        ?></p>
         <div class="map_holder">
             <?php
             if (function_exists('global360_render_leaflet_map')) {
@@ -166,7 +177,7 @@ $locations = function_exists('global360_get_state_locations')
         </div>
         <?php
         if ($state_abbr) {
-            echo do_shortcode('[cpt360_state_clinics state="' . esc_attr($state_abbr) . '"]');
+            echo do_shortcode('[cpt360_state_clinics state="' . esc_attr($state_abbr) . '" address_state_name="' . esc_attr($state_name) . '"]');
         } else {
             echo '<p>No clinics found for this state.</p>';
         }

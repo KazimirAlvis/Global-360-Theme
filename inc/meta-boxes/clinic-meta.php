@@ -1302,6 +1302,7 @@ add_action( 'pre_get_posts', function( $query ) {
 add_shortcode('cpt360_state_clinics', function($atts) {
     $atts = shortcode_atts([
         'state' => '',
+        'address_state_name' => '',
     ], $atts, 'cpt360_state_clinics');
 
     $state = strtoupper(trim($atts['state']));
@@ -1339,14 +1340,24 @@ add_shortcode('cpt360_state_clinics', function($atts) {
         $title = get_the_title($clinic->ID);
         $link  = get_permalink($clinic->ID);
 
-        echo '<div class="state-clinic">';
+        echo '<a class="state-clinic" href="' . esc_url($link) . '">';
+        echo '<div class="row-1">';
         if ($logo_url) {
-            echo '<div class="row-1"><a href="' . esc_url($link) . '"><div class="clinic-logo"><img src="' . esc_url($logo_url) . '" alt="' . esc_attr($title) . '" /></div></a></div>';
+            echo '<div class="clinic-logo"><img src="' . esc_url($logo_url) . '" alt="" /></div>';
         }
-        echo '<div class="row-2"><h3 class="clinic-title"><a href="' . esc_url($link) . '">' . esc_html($title) . '</a></h3></div>';
         echo '</div>';
+        echo '<div class="row-2"><h3 class="clinic-title">' . esc_html($title) . '</h3>';
+        echo '<span class="btn state-clinic__cta">' . esc_html__('View Practice', 'cpt360') . '</span>';
+        echo '</div></a>';
     }
     echo '</div>';
+    if ('' !== $atts['address_state_name']) {
+        get_template_part('clinic-partials/state-office-locations', null, array(
+            'clinics'    => $clinics,
+            'state_code' => $state,
+            'state_name' => $atts['address_state_name'],
+        ));
+    }
     return ob_get_clean();
 });
 

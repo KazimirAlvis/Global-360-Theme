@@ -4,7 +4,7 @@ Theme URI: http://underscores.me/
 Author: Patient Reach 360
 Author URI: https://patientreach360.com/
 Description: Description
-Version: 1.0.20261209153700
+Version: 1.0.20261214200527
 Tested up to: 5.4
 Requires PHP: 5.6
 License: GNU General Public License v2 or later
@@ -523,10 +523,6 @@ table {
 --------------------------------------------- */
 a {
 	color: #4169e1;
-}
-
-a:visited {
-	color: #800080;
 }
 
 a:hover,
@@ -1941,6 +1937,10 @@ body.mobile-menu-open {
 	margin: 0 auto;
 }
 
+.treatment-specialist-callout {
+	background-color: #f7f8fa;
+}
+
 .max_width_content_body {
 	width: 100%;
 	max-width: 1140px;
@@ -2506,6 +2506,14 @@ body.page-template-page-linktree #floating-assessment-button {
 	text-align: center;
 }
 
+.clinic-doctors .doctor-profile__button {
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	padding: 10px 16px;
+	white-space: normal;
+}
+
 .doctor-photo {
 	width: 250px;
 	height: 250px;
@@ -2722,101 +2730,133 @@ body.page-template-page-linktree #floating-assessment-button {
  state shortcode styling
 --------------------------------------------------------------*/
 .state-clinics-grid {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: stretch;
 	gap: 2rem;
 	margin: 2em 0;
-	justify-content: center;
-	align-items: stretch; /* Ensures equal height columns */
 }
 
 .state-clinics-grid .state-clinic {
+	display: flex;
+	flex-direction: column;
+	flex: 0 1 calc((100% - 4rem) / 3);
+	max-width: 352.57px;
+	min-width: 0;
 	background: #fff;
 	border: 1px solid #ddd;
 	border-radius: 12px;
-	padding: 2em 1em 0px 1em;
+	padding: 1rem 1rem 0;
 	text-align: center;
-	display: flex;
-	flex-direction: column;
-	height: 100%;
-	max-width: 352.57px;
-	width: 100%;
-	height: 100%; /* Ensures child stretches to fill grid cell */
+	text-decoration: none;
+	color: #000;
+	transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 
 .state-clinics-grid .state-clinic:hover {
+	border-color: var(--cpt360-primary, currentColor);
 	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-	cursor: pointer;
+	transform: translateY(-3px);
 }
 
-.state-clinics-grid .state-clinic .clinic-logo img {
+.state-clinics-grid .state-clinic:focus-visible {
+	outline: 2px solid var(--cpt360-primary, currentColor);
+	outline-offset: 3px;
+}
+
+.state-clinics-grid .clinic-logo img {
+	display: block;
+	width: 100%;
 	max-width: 300px;
 	max-height: 150px;
-	width: 100%;
+	height: auto;
 	object-fit: contain;
-	margin-bottom: 1em;
 }
 
-.state-clinics-grid .state-clinic .clinic-logo {
-	margin: 20px 0;
-}
-
-.state-clinics-grid .state-clinic .clinic-title {
+.state-clinics-grid .clinic-title {
 	font-family: var(--wp--preset--font-family--heading-font);
 	font-size: 1.25rem;
 	margin: 0.5em 0 0;
-}
-
-.state-clinics-grid .state-clinic .clinic-title a {
-	color: #000;
-	text-decoration: none;
+	overflow-wrap: anywhere;
 }
 
 .state-clinics-grid .row-1 {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	height: 100%;
+	block-size: 170px;
+	flex: none;
 }
 
 .state-clinics-grid .row-2 {
-	border-top: 1px solid #ddd;
-	margin-top: auto;
-	border-top: 1px solid #ddd;
-	margin-top: auto;
-	padding-bottom: 18px;
-	padding-top: 10px;
-}
-
-/* Center if only 1 or 2 clinics */
-.state-clinics-grid:has(.state-clinic:nth-child(2)):not(:has(.state-clinic:nth-child(3))),
-.state-clinics-grid:has(.state-clinic):not(:has(.state-clinic:nth-child(2))) {
 	display: flex;
-	justify-content: center;
-	gap: 2rem;
-	align-items: stretch; /* Ensures equal height in flex mode */
+	flex: 1;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	border-top: 1px solid #ddd;
+	padding: 10px 0 20px;
 }
 
-.state-clinics-grid:has(.state-clinic:nth-child(2)):not(:has(.state-clinic:nth-child(3))) .row-1,
-.state-clinics-grid:has(.state-clinic):not(:has(.state-clinic:nth-child(2))) .row-1 {
-	min-height: 205.99px;
+.state-clinics-grid .state-clinic__cta {
+	--practice-cta-brand: var(--cpt360-primary, #282e24);
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	margin-top: auto;
+	padding: 8px 20px;
+	border: 1.5px solid var(--practice-cta-brand);
+	background-color: #282e24;
+	background-color: color-mix(in srgb, var(--practice-cta-brand) 40%, #000);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+	white-space: normal;
+	transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.state-clinics-grid .state-clinic:is(:hover, :focus-visible) .state-clinic__cta {
+	border-color: #000;
+	background-color: #fff;
+	color: #282e24;
+	color: color-mix(in srgb, var(--practice-cta-brand) 40%, #000);
+}
+
+@supports (color: contrast-color(black)) {
+	.state-clinics-grid .state-clinic:not(:hover, :focus-visible) .state-clinic__cta {
+		background-color: var(--practice-cta-brand);
+	}
 }
 
 @media (max-width: 900px) {
-	.state-clinics-grid {
-		grid-template-columns: repeat(2, 1fr);
+	.state-clinics-grid .state-clinic {
+		flex-basis: calc((100% - 2rem) / 2);
 	}
-	.state-clinics-grid:has(.state-clinic:nth-child(2)):not(:has(.state-clinic:nth-child(3))),
-	.state-clinics-grid:has(.state-clinic):not(:has(.state-clinic:nth-child(2))) {
-		flex-direction: column;
-		align-items: center;
+
+	.state-clinics-grid:not(:has(.state-clinic:nth-child(3))) .state-clinic {
+		flex-basis: 100%;
 	}
 }
+
 @media (max-width: 600px) {
-	.state-clinics-grid {
-		grid-template-columns: 1fr;
+	.state-clinics-grid .state-clinic {
+		flex-basis: 100%;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	.state-clinics-grid .state-clinic,
+	.state-clinics-grid .state-clinic__cta {
+		transition: none;
+	}
+
+	.state-clinics-grid .state-clinic:hover {
+		transform: none;
+	}
+}
+
 /*--------------------------------------------------------------
  Clinic by Name Shortcode Styling
 --------------------------------------------------------------*/
@@ -4014,5 +4054,99 @@ body.page-template-page-linktree #floating-assessment-button {
 	.tag-posts-listing .sm_hero .archive-description {
 		font-size: 16px;
 		margin-top: 10px;
+	}
+}
+
+.state-office-locations {
+	margin-block-start: 3rem;
+	padding: clamp(1rem, 4vw, 2.5rem);
+	background: #f7f8fa;
+	border-radius: 12px;
+}
+
+.state-office-locations h2 {
+	margin: 0 0 1.5rem;
+	text-align: center;
+}
+
+.state-office-locations__grid {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 2rem;
+}
+
+.state-office-locations__practice {
+	flex: 0 1 min(100%, calc((100% - 2rem) / 2));
+	max-width: 352.57px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	text-align: start;
+}
+
+.state-office-locations__grid--list .state-office-locations__practice {
+	flex-basis: 100%;
+	max-width: 46rem;
+}
+
+.state-office-locations__practice h3 {
+	margin: 0 0 0.5rem;
+}
+
+.state-office-locations__practice h3 a {
+	color: inherit;
+	text-decoration: none;
+	text-underline-offset: 0.15em;
+}
+
+.state-office-locations__practice h3 a:hover,
+.state-office-locations__practice h3 a:focus-visible {
+	text-decoration: underline;
+}
+
+.state-office-locations__practice ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.state-office-locations__practice li {
+	display: grid;
+	grid-template-columns: 1em minmax(0, 1fr);
+	align-items: start;
+	gap: 0.625rem;
+	padding-block: calc(0.625rem + 3px);
+}
+
+.state-office-locations__practice li + li {
+	border-block-start: 1px solid #ddd;
+}
+
+.state-office-locations__practice address {
+	margin: 0;
+	font-style: normal;
+}
+
+.state-office-locations__pin {
+	width: 1em;
+	height: 1em;
+	margin-block-start: 0.25em;
+	color: var(--cpt360-primary, currentColor);
+}
+
+.state-office-locations__directions {
+	display: inline-block;
+	margin-block-start: 0.25rem;
+	font-size: 0.875em;
+	font-weight: 600;
+	color: var(--cpt360-primary, currentColor);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+@media (max-width: 900px) {
+	.state-office-locations__practice {
+		flex-basis: 100%;
+		max-width: 46rem;
 	}
 }

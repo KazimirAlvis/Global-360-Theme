@@ -72,6 +72,13 @@ if (!function_exists('cpt360_render_clinic_doctors')) {
             if ($title) {
                 printf('<p class="doctor-title">%s</p>', esc_html($title));
             }
+            printf(
+                '<a class="btn btn_green doctor-profile__button" href="%1$s" aria-label="%2$s">%3$s</a>',
+                esc_url($doctor_url),
+                /* translators: %s: doctor's name. */
+                esc_attr(sprintf(__('View doctor profile for %s', 'cpt360'), $name)),
+                esc_html__('View Doctor Profile', 'cpt360')
+            );
             echo '</div>'; // .doctor-profile
         }
         echo '</div>'; // .doctors-grid

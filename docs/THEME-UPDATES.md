@@ -123,6 +123,14 @@ Do **not** respond to an update problem by repeatedly bumping the version. Find 
 
 ### Release History
 
+#### v1.0.20261214200527 (2026-12-14)
+
+- Updated Find a Doctor state headings to use each site's primary condition and added clickable practice cards with a View Practice button.
+- Added state-specific office lists with directions links that open in a new tab.
+- Added a full-width Find a Specialist callout on the configured treatment page.
+- Moved doctor cards above the clinic map and added View Doctor Profile links.
+- Removed the theme's global purple visited-link color.
+
 #### v1.0.20261209153700 (2026-12-09)
 
 - Replaced the obsolete Underscores author metadata with Patient Reach 360 branding in the Theme details shown by WordPress.
