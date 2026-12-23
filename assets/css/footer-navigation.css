@@ -1,3 +1,23 @@
+.site-footer .footer_inner .site_links {
+	min-width: 0;
+}
+
+@media (min-width: 1201px) {
+	.site-footer .footer_inner.max_width_content,
+	.site-footer .border.max_width_content,
+	.site-footer .lower_footer.max_width_content {
+		width: calc(100% - 40px);
+		max-width: 1440px;
+	}
+}
+
+@media (min-width: 769px) {
+	.site-footer .footer_inner .site_links {
+		flex: 0 0 220px;
+		min-width: 220px;
+	}
+}
+
 .site-footer .footer_inner .site_links .footer-nav .menu-item-has-children > a {
 	display: flex;
 	align-items: center;

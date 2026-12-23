@@ -4,7 +4,7 @@ Theme URI: http://underscores.me/
 Author: Patient Reach 360
 Author URI: https://patientreach360.com/
 Description: Description
-Version: 1.0.20261214200527
+Version: 1.0.20261222171902
 Tested up to: 5.4
 Requires PHP: 5.6
 License: GNU General Public License v2 or later
@@ -1515,6 +1515,20 @@ body.mobile-menu-open {
 	justify-content: space-between;
 	align-items: flex-start;
 	padding-bottom: 20px;
+}
+@media (min-width: 1201px) {
+	.site-footer .footer_inner.max_width_content,
+	.site-footer .border.max_width_content,
+	.site-footer .lower_footer.max_width_content {
+		width: calc(100% - 40px);
+		max-width: 1440px;
+	}
+}
+@media (min-width: 769px) {
+	.site-footer .footer_inner .site_links {
+		flex: 0 0 220px;
+		min-width: 220px;
+	}
 }
 .site-footer .footer_inner .column a {
 	color: #fff;
@@ -4061,7 +4075,9 @@ body.page-template-page-linktree #floating-assessment-button {
 	margin-block-start: 3rem;
 	padding: clamp(1rem, 4vw, 2.5rem);
 	background: #f7f8fa;
-	border-radius: 12px;
+	border-radius: 0;
+	box-shadow: 0 0 0 100vmax #f7f8fa;
+	clip-path: inset(0 -100vmax);
 }
 
 .state-office-locations h2 {

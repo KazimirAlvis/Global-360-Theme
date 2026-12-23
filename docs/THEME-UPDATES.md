@@ -123,6 +123,12 @@ Do **not** respond to an update problem by repeatedly bumping the version. Find 
 
 ### Release History
 
+#### v1.0.20261222171902 (2026-12-22)
+
+- Expanded the desktop footer content width to `1440px` and reserved a stable Site Links column so dropdown labels do not shift neighboring columns.
+- Extended state-directory office-list backgrounds across the full viewport while keeping clinic details aligned to the standard content area.
+- Preserved existing responsive footer and state-directory behavior on narrower screens.
+
 #### v1.0.20261214200527 (2026-12-14)
 
 - Updated Find a Doctor state headings to use each site's primary condition and added clickable practice cards with a View Practice button.
