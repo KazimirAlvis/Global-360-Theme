@@ -18,5 +18,28 @@
 	box-shadow: 0 0 0 100vmax #f7f8fa;
 	clip-path: inset(0 -100vmax);
 }
+.state-clinics-grid,
+.state-office-locations__grid { justify-content: flex-start; }
+.state-office-locations__grid { align-items: stretch; }
+.state-office-locations__practice,
+.state-office-locations__grid--list .state-office-locations__practice {
+	flex: 0 1 min(100%, calc((100% - 4rem) / 3));
+	max-width: 352.57px;
+	padding-bottom: 1rem;
+	border-bottom: 1px solid #dcdcde;
+}
+@media (max-width: 900px) {
+	.state-office-locations__practice,
+	.state-office-locations__grid--list .state-office-locations__practice {
+		flex-basis: min(100%, calc((100% - 2rem) / 2));
+	}
+}
+@media (max-width: 600px) {
+	.state-office-locations__practice,
+	.state-office-locations__grid--list .state-office-locations__practice {
+		flex-basis: 100%;
+		max-width: 100%;
+	}
+}
 @media (max-width: 1200px) { .state-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 550px) { .state-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

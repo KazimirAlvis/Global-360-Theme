@@ -4,7 +4,7 @@ Theme URI: http://underscores.me/
 Author: Patient Reach 360
 Author URI: https://patientreach360.com/
 Description: Description
-Version: 1.0.20261222171902
+Version: 1.0.20261222174218
 Tested up to: 5.4
 Requires PHP: 5.6
 License: GNU General Public License v2 or later
@@ -2746,7 +2746,7 @@ body.page-template-page-linktree #floating-assessment-button {
 .state-clinics-grid {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: center;
+	justify-content: flex-start;
 	align-items: stretch;
 	gap: 2rem;
 	margin: 2em 0;
@@ -4088,21 +4088,24 @@ body.page-template-page-linktree #floating-assessment-button {
 .state-office-locations__grid {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: center;
+	justify-content: flex-start;
+	align-items: stretch;
 	gap: 2rem;
 }
 
 .state-office-locations__practice {
-	flex: 0 1 min(100%, calc((100% - 2rem) / 2));
+	flex: 0 1 min(100%, calc((100% - 4rem) / 3));
 	max-width: 352.57px;
 	min-width: 0;
+	padding-bottom: 1rem;
+	border-bottom: 1px solid #dcdcde;
 	overflow-wrap: anywhere;
 	text-align: start;
 }
 
 .state-office-locations__grid--list .state-office-locations__practice {
-	flex-basis: 100%;
-	max-width: 46rem;
+	flex-basis: min(100%, calc((100% - 4rem) / 3));
+	max-width: 352.57px;
 }
 
 .state-office-locations__practice h3 {
@@ -4161,8 +4164,17 @@ body.page-template-page-linktree #floating-assessment-button {
 }
 
 @media (max-width: 900px) {
-	.state-office-locations__practice {
+	.state-office-locations__practice,
+	.state-office-locations__grid--list .state-office-locations__practice {
+		flex-basis: min(100%, calc((100% - 2rem) / 2));
+		max-width: 352.57px;
+	}
+}
+
+@media (max-width: 600px) {
+	.state-office-locations__practice,
+	.state-office-locations__grid--list .state-office-locations__practice {
 		flex-basis: 100%;
-		max-width: 46rem;
+		max-width: 100%;
 	}
 }
